@@ -1,0 +1,23 @@
+import type { inferRouterOutputs } from "@trpc/server";
+import type { AppRouter } from "../../../server/routers";
+
+export type RouterOutputs = inferRouterOutputs<AppRouter>;
+export type DashboardData = RouterOutputs["analytics"]["dashboard"];
+export type MonthlyRow = DashboardData["monthly"][number];
+export type HourRankingRow = DashboardData["hourlyByMonth"][number];
+export type DailyRow = DashboardData["daily"][number];
+export type WeekdayRow = DashboardData["weekday"][number];
+export type ClientRow = DashboardData["clients"][number];
+export type TopRow = DashboardData["topMonth"][number];
+export type GroupStatRow = DashboardData["byDepartment"][number];
+export type WaitDeptRow = DashboardData["waitByDept"][number];
+export type TicketItem = RouterOutputs["analytics"]["tickets"]["rows"][number];
+export type MetaInfo = RouterOutputs["meta"]["info"];
+export type ExclusionItem = RouterOutputs["exclusions"]["list"][number];
+export type ImportItem = RouterOutputs["imports"]["list"][number];
+export type AttentionData = RouterOutputs["analytics"]["attention"];
+export type AttentionClient = AttentionData["clientes"][number];
+export type PeakRangeData = RouterOutputs["analytics"]["peakRange"];
+export type RiskData = RouterOutputs["analytics"]["risk"];
+export type RiskClient = RiskData["clientes"][number];
+export type DailyRangeData = RouterOutputs["analytics"]["dailyRange"];
